@@ -45,6 +45,14 @@ data:
       {{- end }}
 
       oidc {
+        {{- with .Values.mica.oidc.scopes }}
+        scopes = [
+          {{- range $index, $scope := . }}
+          "{{ $scope }}"{{ if ne $index (sub (len $.Values.mica.oidc.scopes) 1) }},{{ end }}
+          {{- end }}
+        ]
+        {{- end }}
+
         teamMapping = {
           {{- range $teamId, $team := .Values.mica.oidc.teamMapping }}
           "{{ $teamId }}" {
