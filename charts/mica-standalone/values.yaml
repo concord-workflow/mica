@@ -171,6 +171,10 @@ mica:
     authServerUri: "https://example.okta.com"
     clientId: "foobar"
     clientSecret: "barbaz"
+    scopes: []
+#      - "openid"
+#      - "profile"
+#      - "email"
     teamMapping: {}
 #      "00000000-0000-0000-0000-000000000000":
 #        source:
